@@ -632,7 +632,8 @@ footer nav ul {
   cursor: not-allowed;
 }
 
-.btn-validate.active {
+/* Cette règle prend le dessus sur le gris quand le formulaire est complet. */
+#add-photo-form .btn-validate.active {
   background-color: #1d6154 !important; /* Le vert sombre de la maquette */
   color: white !important;
   cursor: pointer;
@@ -844,4 +845,12 @@ body,
 #add-photo-form select,
 .add-photo-container p {
   font-family: "Work Sans", sans-serif !important;
+}
+
+/* Le message d’erreur reste lisible sur le fond blanc de la fenêtre. */
+.form-error {
+  color: #b00020;
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 0 0 16px;
 }
