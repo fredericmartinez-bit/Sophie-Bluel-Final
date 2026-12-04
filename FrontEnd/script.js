@@ -153,6 +153,8 @@ if (token) {
 
   // On retrouve les éléments déjà présents dans l’unique fenêtre HTML.
   const modal = document.querySelector("#modal");
+  // Cette classe choisit les dimensions de la vue galerie ou du formulaire.
+  const modalWrapper = document.querySelector(".modal-wrapper");
   const closeModalBtn = document.querySelector(".close-modal");
   const btnAddPhoto = document.querySelector(".btn-add-photo");
   const returnBtn = document.querySelector(".return-modal");
@@ -162,6 +164,7 @@ if (token) {
   const closeFunc = () => {
     // La même fenêtre est cachée et remise sur sa vue galerie.
     modal.style.display = "none";
+    modalWrapper.classList.remove("is-upload");
     // flex organise la galerie en colonne ; none cache le formulaire d’ajout.
     galleryView.style.display = "flex";
     addView.style.display = "none";
@@ -181,6 +184,7 @@ if (token) {
   if (btnAddPhoto) {
     // La fenêtre garde deux vues : la galerie et le formulaire d’ajout.
     btnAddPhoto.addEventListener("click", () => {
+      modalWrapper.classList.add("is-upload");
       galleryView.style.display = "none";
       addView.style.display = "block";
       if (returnBtn) returnBtn.style.display = "block";
@@ -190,6 +194,7 @@ if (token) {
   // La flèche revient à la première vue sans créer une autre fenêtre.
   if (returnBtn) {
     returnBtn.addEventListener("click", () => {
+      modalWrapper.classList.remove("is-upload");
       addView.style.display = "none";
       galleryView.style.display = "flex";
       returnBtn.style.display = "none";
@@ -237,6 +242,17 @@ if (token) {
   const categorySelect = document.querySelector("#category");
   const btnValidate = document.querySelector(".btn-validate");
   const formError = document.querySelector("#add-photo-error");
+  // Garde une erreur de fichier visible même si le titre ou la catégorie change.
+  let imageError = "";
+
+  // Remet la zone de choix d’image à son état de départ.
+  function resetImagePreview() {
+    imgPreview.removeAttribute("src");
+    imgPreview.style.display = "none";
+    if (labelUpload) labelUpload.style.display = "block";
+    if (iconImage) iconImage.style.display = "block";
+    if (pSize) pSize.style.display = "block";
+  }
 
   // textContent affiche un texte ; hidden permet de montrer ou cacher le message.
   function showFormError(message) {
@@ -248,11 +264,28 @@ if (token) {
     fileInput.addEventListener("change", () => {
       // files contient les fichiers choisis ; [0] désigne le premier.
       const file = fileInput.files[0];
+      imageError = "";
+      // Respecte les formats et la limite de poids annoncés dans le formulaire.
+      // 4 * 1024 * 1024 correspond ici à la limite de 4 Mo en octets.
+      if (file && !["image/jpeg", "image/png"].includes(file.type)) {
+        imageError = "Choisissez une image JPG ou PNG.";
+      } else if (file && file.size > 4 * 1024 * 1024) {
+        imageError = "L’image dépasse 4 Mo. Choisissez une image plus légère.";
+      }
+      if (imageError) {
+        fileInput.value = "";
+        resetImagePreview();
+        checkForm();
+        return;
+      }
+      if (!file) resetImagePreview();
       if (file) {
         // FileReader lit l’image choisie pour afficher un aperçu avant l’envoi.
         const reader = new FileReader();
         // onload s’exécute lorsque la lecture de l’image est terminée.
         reader.onload = (e) => {
+          // Ignore une lecture ancienne si l’utilisateur a déjà choisi un autre fichier.
+          if (fileInput.files[0] !== file) return;
           imgPreview.src = e.target.result;
           imgPreview.style.display = "block";
           if (labelUpload) labelUpload.style.display = "none";
@@ -274,8 +307,8 @@ if (token) {
     if (!titleInput.value.trim()) missingFields.push("un titre");
     if (!categorySelect.value) missingFields.push("une catégorie");
 
-    // length indique le nombre d’éléments : zéro signifie qu’aucun champ ne manque.
-    const complete = missingFields.length === 0;
+    // Aucun champ ne doit manquer et l’image choisie doit être acceptée.
+    const complete = missingFields.length === 0 && imageError === "";
     if (complete) {
       // On rend le bouton utilisable et la classe active lui donne sa couleur verte.
       btnValidate.removeAttribute("disabled");
@@ -288,7 +321,7 @@ if (token) {
     // Le bouton désactivé est accompagné d’une explication visible.
     // join rassemble les noms des champs en une phrase séparée par des virgules.
     showFormError(
-      complete ? "" : `Veuillez compléter le formulaire : ${missingFields.join(", ")}.`,
+      imageError || (complete ? "" : `Veuillez compléter le formulaire : ${missingFields.join(", ")}.`),
     );
     // La fonction renvoie true si tous les champs sont présents, sinon false.
     return complete;
@@ -353,10 +386,8 @@ if (token) {
         showFormError("");
         btnValidate.setAttribute("disabled", "true");
         btnValidate.classList.remove("active");
-        imgPreview.style.display = "none";
-        if (labelUpload) labelUpload.style.display = "block";
-        if (iconImage) iconImage.style.display = "block";
-        if (pSize) pSize.style.display = "block";
+        imageError = "";
+        resetImagePreview();
       } catch (error) {
         // catch traite notamment une coupure réseau ou un serveur inaccessible.
         showFormError("Impossible de joindre le serveur. Vérifiez votre connexion et réessayez.");
