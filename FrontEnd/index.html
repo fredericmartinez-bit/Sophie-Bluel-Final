@@ -1,17 +1,28 @@
+<!-- HTML définit la structure de cette page. Les commentaires expliquent le code et ne sont pas affichés sur le site. -->
+<!-- doctype annonce au navigateur que le document utilise HTML5. -->
 <!doctype html>
+<!-- lang="fr" indique la langue de la page, notamment aux lecteurs d’écran. -->
 <html lang="fr">
+  <!-- head contient les informations et les ressources de la page. -->
   <head>
+    <!-- UTF-8 permet d’afficher les accents et les caractères spéciaux. -->
     <meta charset="UTF-8" />
+    <!-- title est le texte affiché dans l’onglet du navigateur. -->
     <title>Sophie Bluel - Architecte d'intérieur</title>
+    <!-- viewport adapte la largeur de référence à celle de l’appareil. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Emplacement du résumé de la page : la valeur est actuellement vide. -->
     <meta name="description" content="" />
 
+    <!-- Cette feuille CSS règle les couleurs, les dimensions et la disposition. -->
     <link rel="stylesheet" href="./assets/style.css" />
+    <!-- Font Awesome fournit les dessins des icônes utilisés dans la modale. -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css"
     />
 
+    <!-- preconnect prépare les connexions aux serveurs des polices. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -20,20 +31,27 @@
     />
   </head>
 
+  <!-- body contient les éléments visibles ou manipulés dans la page. -->
   <body>
+    <!-- En-tête commun : nom de l’architecte et menu de navigation. -->
     <header>
+      <!-- h1 est le titre principal ; span contient la précision du métier. -->
       <h1>Sophie Bluel <span>Architecte d'intérieur</span></h1>
+      <!-- nav regroupe le menu ; ul et li forment une liste d’éléments. -->
       <nav>
         <ul>
           <li>projets</li>
           <li>contact</li>
+          <!-- Ce lien ouvre la connexion. JavaScript le transforme en logout après connexion. -->
           <li><a href="login.html">login</a></li>
           <li><img src="./assets/icons/instagram.png" alt="Instagram" /></li>
         </ul>
       </nav>
     </header>
 
+    <!-- main regroupe le contenu principal propre à cette page. -->
     <main>
+      <!-- Présentation de l’architecte : image et textes fournis avec le modèle. -->
       <section id="introduction">
         <figure>
           <img src="./assets/images/sophie-bluel.png" alt="" />
@@ -58,27 +76,34 @@
         </article>
       </section>
 
+      <!-- Zone des travaux. Le lien modifier est ajouté par JavaScript pour le mode édition. -->
       <section id="portfolio">
         <h2>Mes Projets</h2>
+        <!-- Ce conteneur vide reçoit les boutons créés par displayCategories. -->
         <div class="filters"></div>
+        <!-- displayWorks ajoute ici les projets reçus de l’API : image et légende. -->
         <div class="gallery"></div>
       </section>
 
+      <!-- Formulaire de contact du modèle. L’envoi d’e-mails n’est pas programmé dans ce projet. -->
       <section id="contact">
         <h2>Contact</h2>
         <p>Vous avez un projet ? Discutons-en !</p>
         <form action="#" method="post">
+          <!-- for et id associent chaque libellé à son champ. -->
           <label for="name">Nom</label>
           <input type="text" name="name" id="name" />
           <label for="email">Email</label>
           <input type="email" name="email" id="email" />
           <label for="message">Message</label>
+          <!-- textarea est un champ prévu pour saisir plusieurs lignes. -->
           <textarea name="message" id="message" cols="30" rows="10"></textarea>
           <input type="submit" value="Envoyer" />
         </form>
       </section>
     </main>
 
+    <!-- Pied de page : zone des mentions légales du modèle fourni. -->
     <footer>
       <nav>
         <ul>
@@ -87,18 +112,25 @@
       </nav>
     </footer>
 
+    <!-- Une seule modale existe dans le HTML. display:none la cache avant son ouverture. -->
     <aside id="modal" class="modal" style="display: none">
+      <!-- Ce bloc est le panneau blanc ; le fond qui l’entoure sert aussi à fermer la modale. -->
       <div class="modal-wrapper">
+        <!-- La flèche de retour est cachée au départ et réaffiche ensuite la galerie. -->
         <i
           class="fa-solid fa-arrow-left return-modal"
           style="display: none"
         ></i>
+        <!-- La croix est une icône ; script.js associe son clic à closeFunc. -->
         <i class="fa-solid fa-xmark close-modal"></i>
 
+        <!-- Première vue : les miniatures et les poubelles sont créées par generateModalGallery. -->
         <div id="modal-gallery-view">
           <h3>Galerie photo</h3>
+          <!-- Ce conteneur est vidé puis rempli avec la liste des projets à jour. -->
           <div class="modal-gallery"></div>
           <hr />
+          <!-- Dans cette vue, le clic sur Ajouter une photo ouvre le formulaire. -->
           <input
             type="submit"
             value="Ajouter une photo"
@@ -106,15 +138,19 @@
           />
         </div>
 
+        <!-- Deuxième vue : le formulaire d’ajout, caché avant sa sélection. -->
         <div id="modal-add-view" style="display: none">
           <h3>Ajout photo</h3>
 
+          <!-- Cet identifiant permet à JavaScript de surveiller l’envoi de ce formulaire. -->
           <form id="add-photo-form">
             <div class="add-photo-container">
               <i class="fa-regular fa-image icon-image"></i>
+              <!-- Le clic sur ce libellé ouvre le choix de fichier associé à photo-upload. -->
               <label for="photo-upload" class="btn-upload"
                 >+ Ajouter photo</label
               >
+              <!-- input file donne accès au fichier choisi. accept propose les formats PNG et JPEG. -->
               <input
                 type="file"
                 id="photo-upload"
@@ -122,7 +158,9 @@
                 accept="image/png, image/jpeg"
                 style="display: none"
               />
+              <!-- Texte d’aide indiquant les formats attendus et le poids annoncé. -->
               <p>jpg, png : 4mo max</p>
+              <!-- FileReader fournit ensuite l’image d’aperçu à cette balise img. -->
               <img
                 id="img-preview"
                 src="#"
@@ -132,16 +170,21 @@
             </div>
 
             <label for="title">Titre</label>
+            <!-- required participe au contrôle du titre ; checkForm vérifie aussi les espaces. -->
             <input type="text" name="title" id="title" required />
 
             <label for="category">Catégorie</label>
+            <!-- fillCategories ajoute les options reçues de l’API dans cette liste. -->
             <select name="category" id="category">
+              <!-- Une valeur vide correspond à aucune catégorie sélectionnée. -->
               <option value=""></option>
             </select>
 
             <hr />
             <!-- JavaScript affiche ici les erreurs du formulaire ou de l’envoi. -->
+            <!-- role="alert" signale ce message aux outils d’assistance ; hidden le cache au départ. -->
             <p id="add-photo-error" class="form-error" role="alert" hidden></p>
+            <!-- Valider est désactivé au départ. checkForm l’active lorsque les champs sont complets. -->
             <input
               type="submit"
               value="Valider"
@@ -153,6 +196,7 @@
       </div>
     </aside>
 
+    <!-- script.js est chargé à la fin pour retrouver les éléments HTML déjà créés. -->
     <script src="./script.js"></script>
   </body>
 </html>

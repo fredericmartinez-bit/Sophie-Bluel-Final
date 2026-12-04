@@ -1,47 +1,73 @@
+<!-- HTML définit la structure de cette page. Les commentaires expliquent le code et ne sont pas affichés sur le site. -->
+<!-- doctype annonce au navigateur que le document utilise HTML5. -->
 <!doctype html>
+<!-- lang="fr" indique la langue de la page, notamment aux lecteurs d’écran. -->
 <html lang="fr">
+  <!-- head contient les informations et les ressources de la page. -->
   <head>
+    <!-- UTF-8 permet d’afficher les accents et les caractères spéciaux. -->
     <meta charset="UTF-8" />
+    <!-- title est le texte affiché dans l’onglet du navigateur. -->
     <title>Sophie Bluel - Architecte d'intérieur - Connexion</title>
+    <!-- viewport adapte la largeur de référence à celle de l’appareil. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- preconnect prépare les connexions aux serveurs des polices. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Work+Sans&display=swap"
       rel="stylesheet"
     />
+    <!-- Emplacement du résumé de la page : la valeur est actuellement vide. -->
     <meta name="description" content="" />
+    <!-- Cette feuille CSS règle les couleurs, les dimensions et la disposition. -->
     <link rel="stylesheet" href="./assets/style.css" />
   </head>
+  <!-- body contient les éléments visibles ou manipulés dans la page. -->
   <body>
+    <!-- En-tête commun : nom de l’architecte et menu de navigation. -->
     <header>
+      <!-- h1 est le titre principal ; span contient la précision du métier. -->
       <h1>Sophie Bluel <span>Architecte d'intérieur</span></h1>
+      <!-- nav regroupe le menu ; ul et li forment une liste d’éléments. -->
       <nav>
         <ul>
+          <!-- a crée un lien ; href indique la page à ouvrir. -->
           <li><a href="index.html">projets</a></li>
           <li>contact</li>
+          <!-- strong met en évidence la rubrique de la page actuelle. -->
           <li><strong>login</strong></li>
           <li><img src="./assets/icons/instagram.png" alt="Instagram" /></li>
         </ul>
       </nav>
     </header>
 
+    <!-- main regroupe le contenu principal propre à cette page. -->
     <main>
+      <!-- L’identifiant login permet aussi au CSS de cibler cette section. -->
       <section id="login">
         <h2>Log In</h2>
+        <!-- Le formulaire est traité par login.js, qui envoie les identifiants avec fetch. -->
         <form action="#" method="post">
+          <!-- for="email" relie le libellé au champ dont id="email". -->
           <label for="email">E-mail</label>
+          <!-- type="email" permet au navigateur de reconnaître le format d’adresse. -->
           <input type="email" name="email" id="email" />
 
+          <!-- Le même lien for/id est utilisé pour le mot de passe. -->
           <label for="password">Mot de passe</label>
+          <!-- type="password" masque les caractères à l’écran. -->
           <input type="password" name="password" id="password" />
 
+          <!-- submit déclenche l’événement d’envoi surveillé dans login.js. -->
           <input type="submit" value="Se connecter" />
+          <!-- href="#" est ici un lien provisoire, sans page de récupération associée. -->
           <a href="#">Mot de passe oublié</a>
         </form>
       </section>
     </main>
 
+    <!-- Pied de page : zone des mentions légales du modèle fourni. -->
     <footer>
       <nav>
         <ul>
@@ -50,6 +76,7 @@
       </nav>
     </footer>
 
+    <!-- Le script est chargé après les éléments HTML qu’il doit retrouver. -->
     <script src="./login.js"></script>
   </body>
 </html>
