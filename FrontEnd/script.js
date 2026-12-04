@@ -137,8 +137,8 @@ if (token) {
   const topBar = document.createElement("div");
   topBar.className = "top-bar";
   topBar.innerHTML = `<p><i class="fa-regular fa-pen-to-square"></i> Mode édition</p>`;
-  topBar.style.cssText =
-    "background-color:black;color:white;text-align:center;padding:10px;width:100%;";
+  // Cette classe applique les espacements propres à l’accueil connecté.
+  body.classList.add("edition-mode");
   // prepend place le bandeau avant les autres éléments du body.
   body.prepend(topBar);
 
@@ -147,8 +147,8 @@ if (token) {
   const editBtn = document.createElement("a");
   editBtn.innerHTML = '<i class="fa-regular fa-pen-to-square"></i> modifier';
   editBtn.href = "#";
-  editBtn.style.cssText =
-    "margin-left:20px;font-size:14px;color:black;text-decoration:none;";
+  // Le CSS place le lien à côté du titre sans déplacer son centrage.
+  editBtn.className = "edit-projects";
   if (titleProject) titleProject.appendChild(editBtn);
 
   // On retrouve les éléments déjà présents dans l’unique fenêtre HTML.
