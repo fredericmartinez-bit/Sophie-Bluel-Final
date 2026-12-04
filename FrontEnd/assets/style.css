@@ -158,6 +158,7 @@ body {
   padding: 0;
   font-family: "Work Sans";
   font-size: 14px;
+  color: #3d3d3d;
   background-color: #fffef8;
 
   min-height: 100vh;
@@ -177,6 +178,8 @@ header {
   margin: 50px auto; 
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  min-height: 40px;
 }
 
 /* Complément 2 : Zone principale : prend la place disponible et peut limiter la largeur du contenu. */
@@ -199,6 +202,7 @@ h1 {
   font-size: 22px;
   font-weight: 800;
   color: #b1663c;
+  line-height: 26px;
 }
 
 /* Le signe > vise le span placé directement dans le h1 : le sous-titre du métier. */
@@ -206,6 +210,10 @@ h1 > span {
   font-family: "Work Sans";
   font-size: 10px;
   letter-spacing: 0.1em;
+  line-height: 11px;
+  margin-top: 3px;
+  font-weight: 400;
+  text-transform: uppercase;
 }
 
 /* Présentation des titres de section : police, taille et couleur. */
@@ -235,16 +243,19 @@ li:hover {
 #introduction {
   display: flex;
   align-items: center;
+  gap: 72px;
+  margin: 91px 0 142px;
 }
-/* Le bloc de la photo partage l’espace disponible avec le texte. */
+/* La photo occupe la moitié de la largeur de la page. */
 #introduction figure {
-  flex: 1;
+  flex: 0 0 50%;
+  min-width: 0;
 }
 /* Dimensionne et centre la photo de présentation. */
 #introduction img {
   display: block;
   margin: auto;
-  width: 80%;
+  width: 100%;
 }
 
 /* Le texte de présentation prend sa part de l’espace disponible. */
@@ -253,30 +264,46 @@ li:hover {
 }
 /* Espace sous le titre de la présentation. */
 #introduction h2 {
-  margin-bottom: 1em;
+  margin-bottom: 20px;
 }
 
 /* Espace sous chaque paragraphe de présentation. */
 #introduction p {
-  margin-bottom: 0.5em;
+  line-height: 16px;
+  margin-bottom: 16px;
+}
+/* Le dernier paragraphe ne crée pas d’espace sous la présentation. */
+#introduction p:last-child {
+  margin-bottom: 0;
 }
 /* Centre le titre Mes Projets et le sépare de la galerie. */
 #portfolio h2 {
   text-align: center;
-  margin-bottom: 1em;
+  margin-bottom: 0;
+  line-height: 36px;
+}
+/* Les espaces de la galerie sont réglés par les filtres et la présentation. */
+#portfolio {
+  margin: 0;
 }
 /* Galerie principale : une grille de trois colonnes de même largeur. */
 .gallery {
   width: 100%;
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
-  grid-column-gap: 20px;
-  grid-row-gap: 20px;
+  grid-column-gap: 18px;
+  grid-row-gap: 16px;
 }
 
 /* Chaque image occupe la largeur de sa case dans la galerie. */
 .gallery img {
   width: 100%;
+  display: block;
+}
+/* Une petite marge sépare chaque image de sa légende. */
+.gallery figcaption {
+  margin-top: 6px;
+  line-height: 16px;
 }
 /* Ce sélecteur viserait une balise ct. Aucune balise de ce nom n’est présente dans les deux pages actuelles. */
 ct {
@@ -289,7 +316,13 @@ ct {
 }
 /* Espace sous le titre de la section contact. */
 #contact h2 {
-  margin-bottom: 20px;
+  margin-bottom: 8px;
+  line-height: 36px;
+}
+/* La phrase d’introduction au contact reste plus grande que les libellés. */
+#contact > p {
+  font-size: 16px;
+  line-height: 20px;
 }
 /* Place les champs du formulaire de contact en colonne et aligne leur texte. */
 #contact form {
@@ -308,7 +341,12 @@ ct {
 }
 /* Espace autour des libellés des champs de contact. */
 #contact label {
-  margin: 2em 0 1em 0;
+  margin: 42px 0 8px;
+  line-height: 16px;
+}
+/* Le formulaire possède déjà une marge haute : pas de marge sur le premier libellé. */
+#contact label:first-child {
+  margin-top: 0;
 }
 /* Présentation et dimensions du champ de message sur plusieurs lignes. */
 #contact textarea {
@@ -340,7 +378,7 @@ footer nav ul {
   display: flex;
   justify-content: center;
   gap: 10px;
-  margin: 50px 0;
+  margin: 48px 0 50px;
 }
 
 /* Style des boutons de catégorie avant leur sélection. */
@@ -352,7 +390,9 @@ footer nav ul {
   font-family: "Syne", sans-serif;
   font-weight: 700;
   font-size: 16px;
-  padding: 9px 38px;
+  min-width: 100px;
+  padding: 8px 12px;
+  line-height: 20px;
   cursor: pointer;
   transition: all 0.3s;
 }
@@ -733,15 +773,16 @@ textarea {
 
 /* Dimensions et centrage de la section contact. */
 #contact {
-  width: 50%; 
-  margin: 60px auto; 
-  text-align: center; 
+  width: 379px;
+  max-width: 100%;
+  margin: 60px auto 45px;
+  text-align: center;
 }
 
 /* Complément 2 : Place les champs du formulaire de contact en colonne et aligne leur texte. */
 #contact form {
-  text-align: left; 
-  margin-top: 30px;
+  text-align: left;
+  margin-top: 40px;
   display: flex;
   flex-direction: column;
 }
@@ -749,20 +790,21 @@ textarea {
 /* Espacement et largeur des champs du formulaire de contact. */
 #contact input,
 #contact textarea {
-  margin-bottom: 20px;
-  width: 100%; 
+  margin-bottom: 0;
+  width: 100%;
   box-sizing: border-box; 
 }
 
 /* Complément 2 : Présentation et dimensions du champ de message sur plusieurs lignes. */
 #contact textarea {
-  height: 200px;
+  height: 174px;
 }
 
 /* Présentation du bouton Envoyer dans la section contact. */
 #contact input[type="submit"] {
-  width: auto; 
-  margin: 30px auto 0 auto; 
+  width: 180px;
+  height: 36px;
+  margin: 40px auto 0; 
   display: block; 
 
   background-color: #1d6154;
@@ -784,7 +826,20 @@ footer {
   display: flex;
   justify-content: flex-end; 
   align-items: center; 
-  padding-right: 20px; 
+  padding-right: 0;
+}
+/* Le menu du pied de page reste dans la même largeur que l’en-tête. */
+footer nav {
+  width: 1140px;
+  max-width: calc(100% - 40px);
+  margin: 0 auto;
+}
+footer nav ul {
+  margin: 0;
+}
+footer nav li {
+  padding: 0;
+  font-size: 14px;
 }
 
 /* Personnalise la liste des catégories et dessine sa flèche avec une petite image SVG. */
@@ -913,4 +968,61 @@ body,
   font-size: 14px;
   line-height: 1.4;
   margin: 0 0 16px;
+}
+
+/* La maquette de l’accueil utilise une zone de 950px, plus étroite que l’en-tête. */
+.homepage {
+  max-width: 950px;
+}
+/* Espace les liens sans agrandir l’icône Instagram fournie avec le modèle. */
+header nav ul {
+  gap: 50px;
+}
+header nav li {
+  padding: 0;
+  font-size: 16px;
+  color: #000000;
+}
+header nav img {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+/* Les liens conservent la couleur du menu plutôt que le bleu par défaut. */
+header nav a {
+  color: inherit;
+  text-decoration: none;
+}
+/* Sur une fenêtre plus étroite, conserve des marges et évite les débordements. */
+@media (max-width: 1180px) {
+  header,
+  main {
+    width: calc(100% - 40px);
+  }
+}
+@media (max-width: 760px) {
+  header {
+    flex-wrap: wrap;
+    gap: 24px;
+    margin: 30px auto;
+  }
+  header nav ul {
+    gap: 24px;
+  }
+  #introduction {
+    flex-direction: column;
+    gap: 30px;
+    margin: 40px 0 60px;
+  }
+  #introduction figure {
+    width: 100%;
+    flex-basis: auto;
+  }
+  .filters {
+    flex-wrap: wrap;
+    margin: 30px 0;
+  }
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
