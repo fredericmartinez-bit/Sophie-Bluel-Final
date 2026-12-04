@@ -417,16 +417,16 @@ footer nav ul {
   align-items: center;
   width: 100%;
   max-width: 379px; 
-  margin: 60px auto; 
+  margin: 105px auto;
 }
 
 /* Présentation et espacement du titre Log In. */
 #login h2 {
   font-family: "Syne";
-  font-weight: 800; 
+  font-weight: 700;
   font-size: 30px;
   color: #1d6154;
-  margin-bottom: 35px; 
+  margin-bottom: 40px;
 }
 
 /* Organise les champs de connexion en colonne. */
@@ -440,19 +440,20 @@ footer nav ul {
 /* Aligne les libellés E-mail et Mot de passe à gauche. */
 #login label {
   align-self: flex-start;
-  margin-bottom: 8px;
+  margin-bottom: 9px;
   font-family: "Work Sans";
-  font-weight: 500;
+  font-weight: 400;
   color: #3d3d3d;
 }
 
 /* not exclut le bouton : ces règles concernent les champs de saisie. */
 #login input:not([type="submit"]) {
-  height: 50px;
+  height: 51px;
+  box-sizing: border-box;
   font-size: 1.2rem;
   border: none;
   box-shadow: 0px 4px 14px rgba(0, 0, 0, 0.09); 
-  margin-bottom: 30px;
+  margin-bottom: 29px;
   padding-left: 20px;
   outline: none;
 }
@@ -468,18 +469,20 @@ footer nav ul {
   padding: 10px 38px;
   cursor: pointer;
   width: auto;
-  min-width: 180px; 
-  margin: 10px auto 25px auto; 
+  min-width: 180px;
+  height: 36px;
+  font-size: 14px;
+  margin: 8px auto 28px; 
   box-shadow: none;
 }
 
 /* Présentation du lien affiché sous le bouton de connexion. */
 #login a {
-  color: black;
+  color: #3d3d3d;
   text-decoration: underline;
   font-family: "Work Sans";
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 400;
   text-align: center; 
   margin: 0;
 }
@@ -830,7 +833,7 @@ footer {
 }
 /* Le menu du pied de page reste dans la même largeur que l’en-tête. */
 footer nav {
-  width: 1140px;
+  width: 1228px;
   max-width: calc(100% - 40px);
   margin: 0 auto;
 }
@@ -1024,5 +1027,23 @@ header nav a {
   }
   .gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Le reset retire le gras de strong : cette règle souligne la page de connexion active. */
+header strong {
+  font-weight: 700;
+}
+/* Sur la connexion, adapte l’espace du menu au mot login affiché en gras. */
+.login-page header nav ul {
+  gap: 48px;
+}
+/* Garde un espace raisonnable au-dessus du formulaire sur les petits écrans. */
+@media (max-width: 760px) {
+  #login {
+    margin: 60px auto;
+  }
+  .login-page header nav ul {
+    gap: 24px;
   }
 }
