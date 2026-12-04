@@ -503,9 +503,12 @@ footer nav ul {
 /* Panneau blanc de la fenêtre. position relative sert de repère aux icônes placées en absolute. */
 .modal-wrapper {
   background-color: white;
-  width: 800px;
-  max-width: 100%;
-  padding: 60px 30px; 
+  width: 630px;
+  height: 688px;
+  max-width: calc(100% - 32px);
+  max-height: calc(100vh - 32px);
+  padding: 60px 105px 46px;
+  overflow-y: auto; 
   border-radius: 10px;
   display: flex;
   flex-direction: column;
@@ -601,21 +604,32 @@ footer nav ul {
   font-family: "Work Sans";
   font-size: 26px;
   color: black;
-  margin-bottom: 40px;
+  font-weight: 400;
+  line-height: 31px;
+  margin-bottom: 45px;
+  flex-shrink: 0;
 }
 
 /* Galerie de la fenêtre : une grille de cinq colonnes de même largeur. */
 .modal-gallery {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
-  gap: 10px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: 10px;
+  row-gap: 30px;
+  align-content: start;
   width: 100%;
-  margin-bottom: 40px;
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  margin-bottom: 0;
 }
 
 /* Les miniatures occupent la largeur de leur case. */
 .modal-gallery img {
   width: 100%;
+  display: block;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
 }
 
 /* Présentation de la ligne qui sépare la galerie ou les champs du bouton. */
@@ -626,7 +640,7 @@ footer nav ul {
 }
 
 /* Présentation du bouton qui ouvre le formulaire d’ajout. */
-.btn-add-photo {
+#modal-gallery-view .btn-add-photo {
   font-family: "Syne";
   font-weight: 700;
   color: white;
@@ -642,9 +656,13 @@ footer nav ul {
   align-items: center; 
   text-align: center; 
 
-  width: fit-content; 
-  min-width: 240px; 
-  padding: 10px 20px; 
+  width: 237px;
+  min-width: 0;
+  height: 36px;
+  padding: 0;
+  font-size: 14px;
+  box-shadow: none;
+  flex-shrink: 0;
   white-space: nowrap; 
 }
 
@@ -665,6 +683,7 @@ footer nav ul {
   right: 6px;
   background-color: black;
   color: white;
+  font-size: 9px;
   width: 17px;
   height: 17px;
   border-radius: 2px;
@@ -911,8 +930,7 @@ footer nav li {
   overflow: hidden; 
 }
 
-/* Utilise Syne pour les titres et les boutons de la fenêtre. */
-.modal h3,
+/* Utilise Syne pour les boutons de la fenêtre. */
 .btn-validate,
 .btn-add-photo {
   font-family: "Syne", sans-serif !important; 
@@ -947,8 +965,7 @@ footer nav li {
   cursor: pointer;
 }
 
-/* Utilise Syne en gras pour les titres et les boutons concernés. */
-.modal h3,
+/* Utilise Syne en gras pour les boutons concernés. */
 .btn-validate,
 .btn-add-photo,
 input[type="submit"] {
@@ -1128,5 +1145,34 @@ header strong {
   }
   .edition-mode .gallery {
     margin-top: 40px;
+  }
+}
+
+/* La vue galerie remplit le panneau ; le bouton reste sous la zone des miniatures. */
+#modal-gallery-view {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+/* La grille peut défiler si de nombreuses photos sont ajoutées, sans agrandir la fenêtre. */
+#modal-gallery-view hr {
+  box-sizing: border-box;
+  width: 100%;
+  height: 1px;
+  border: none;
+  border-top: 1px solid #b3b3b3;
+  margin: 0 0 40px;
+  flex-shrink: 0;
+}
+/* Réduit seulement les marges latérales quand la fenêtre du navigateur est étroite. */
+@media (max-width: 760px) {
+  .modal-wrapper {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  #add-photo-form {
+    max-width: 100%;
   }
 }

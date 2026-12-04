@@ -162,8 +162,8 @@ if (token) {
   const closeFunc = () => {
     // La même fenêtre est cachée et remise sur sa vue galerie.
     modal.style.display = "none";
-    // block affiche la galerie ; none cache le formulaire d’ajout.
-    galleryView.style.display = "block";
+    // flex organise la galerie en colonne ; none cache le formulaire d’ajout.
+    galleryView.style.display = "flex";
     addView.style.display = "none";
     if (returnBtn) returnBtn.style.display = "none";
   };
@@ -191,7 +191,7 @@ if (token) {
   if (returnBtn) {
     returnBtn.addEventListener("click", () => {
       addView.style.display = "none";
-      galleryView.style.display = "block";
+      galleryView.style.display = "flex";
       returnBtn.style.display = "none";
     });
   }
