@@ -175,11 +175,11 @@ main {
 header {
   width: 100%;
   max-width: 1140px; 
-  margin: 50px auto; 
+  margin: 50px auto 48px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  min-height: 40px;
+  min-height: 42px;
 }
 
 /* Complément 2 : Zone principale : prend la place disponible et peut limiter la largeur du contenu. */
@@ -203,13 +203,16 @@ h1 {
   font-weight: 800;
   color: #b1663c;
   line-height: 26px;
+  min-width: 213px;
+  min-height: 42px;
 }
 
 /* Le signe > vise le span placé directement dans le h1 : le sous-titre du métier. */
 h1 > span {
   font-family: "Work Sans";
   font-size: 10px;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.05em;
+  color: #93532f;
   line-height: 11px;
   margin-top: 3px;
   font-weight: 400;
@@ -1090,7 +1093,7 @@ header strong {
 }
 /* Réduit les marges du haut pour garder la photo au même endroit qu’en mode visiteur. */
 .edition-mode header {
-  margin: 38px auto 50px;
+  margin: 38px auto 48px;
 }
 .edition-mode header nav ul {
   gap: 46px;
@@ -1228,4 +1231,20 @@ header strong {
 /* L’interligne de 16px donne au libellé Ajouter photo une hauteur totale de 36px. */
 .add-photo-container .btn-upload {
   line-height: 16px;
+}
+
+/* Les deux variantes du menu utilisent du noir : texte normal, puis gras au survol. */
+header nav li {
+  font-weight: 400;
+}
+header nav li:hover {
+  color: #000000;
+  font-weight: 700;
+}
+/* La maquette prévoit un vert foncé au survol des boutons utilisables. */
+#contact input[type="submit"]:hover,
+#login input[type="submit"]:hover,
+#modal-gallery-view .btn-add-photo:hover,
+#add-photo-form .btn-validate.active:hover:not(:disabled) {
+  background-color: #0e2f28 !important;
 }
